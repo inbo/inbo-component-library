@@ -27,7 +27,7 @@ $flanders-typography: mat.m2-define-typography-config(
   // Base text in `.mat-typography` and `.mat-body`, table cells.
   $caption: mat.m2-define-typography-level(14px, 1.5, 400),
   // Hints, errors, tooltips, paginator.
-  $button: mat.m2-define-typography-level(16px, 1.25, 500),
+  $button: mat.m2-define-typography-level(16px, 1.25, 400),
 );
 
 $flanders-heading-sizes: (
@@ -106,12 +106,29 @@ $flanders-heading-sizes: (
     }
   }
 
+  // Dialog, card and toolbar titles use headline-6, which is the 32px serif h2.
   @include mat.dialog-overrides(
     (
       subhead-font: #{$flanders-sans},
       subhead-size: 22px,
       subhead-line-height: 1.2,
       subhead-weight: 500,
+    )
+  );
+  @include mat.card-overrides(
+    (
+      title-text-font: #{$flanders-sans},
+      title-text-size: 22px,
+      title-text-line-height: 1.2,
+      title-text-weight: 500,
+    )
+  );
+  @include mat.toolbar-overrides(
+    (
+      title-text-font: #{$flanders-sans},
+      title-text-size: 22px,
+      title-text-line-height: 1.2,
+      title-text-weight: 500,
     )
   );
 }

@@ -5,4 +5,6 @@ export interface SimpleMessageDialogData {
   cancelButtonText?: string;
   hideCancelButtonText?: boolean;
   hideCloseIconButton?: boolean;
+  /** Shows the continue button in red, for actions such as deleting. */
+  destructive?: boolean;
 }

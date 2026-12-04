@@ -95,7 +95,9 @@ interface TypeLevel {
       <article class="level">
         @if (level.token === 'button') {
           <p class="sample">
-            <button mat-flat-button type="button">{{ level.sample }}</button>
+            <button mat-flat-button color="primary" type="button">
+              {{ level.sample }}
+            </button>
           </p>
         } @else {
           <p [class]="'sample ' + level.cssClass">{{ level.sample }}</p>
@@ -241,7 +243,7 @@ export class TypographySpecimen {
       cssClass: 'mat-flat-button',
       size: '16px',
       lineHeight: '1.25',
-      weight: '500',
+      weight: '400',
       usedFor: 'Buttons and anchors',
       sample: 'Nieuwe waarneming',
     },

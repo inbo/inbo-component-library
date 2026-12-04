@@ -38,6 +38,7 @@ export const appConfig: ApplicationConfig = {
 
 | ng-inbo | Angular | Node.js |
 | ------- | ------- | ------- |
+| 6.x     | 22.x    | 22.x    |
 | 5.x     | 22.x    | 22.x    |
 | 4.x     | 21.x    | 22.x    |
 | 3.x     | 20.x    | 22.x    |

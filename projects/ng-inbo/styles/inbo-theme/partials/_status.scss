@@ -1,0 +1,32 @@
+@use '@angular/material' as mat;
+@use 'variables' as vars;
+
+// Status colours for messages, tags and notifications. Info and error come
+// from the INBO palette; INBO has no green or yellow, so success and warning
+// use the Vlaanderen Design System colours.
+$inbo-status-colors: (
+  info: (
+    background: vars.$inbo-bg-light,
+    border: vars.$inbo-light-gray,
+    text: vars.$inbo-text-color,
+    icon: vars.$inbo-primary,
+  ),
+  success: (
+    background: #e6f5ed,
+    border: #99d8b5,
+    text: #004f24,
+    icon: #004f24,
+  ),
+  warning: (
+    background: #fffde6,
+    border: #fff573,
+    text: #595300,
+    icon: #595300,
+  ),
+  error: (
+    background: mat.m2-get-color-from-palette(vars.$flora-web-warn, 50),
+    border: mat.m2-get-color-from-palette(vars.$flora-web-warn, 200),
+    text: mat.m2-get-color-from-palette(vars.$flora-web-warn, 900),
+    icon: mat.m2-get-color-from-palette(vars.$flora-web-warn, 900),
+  ),
+);

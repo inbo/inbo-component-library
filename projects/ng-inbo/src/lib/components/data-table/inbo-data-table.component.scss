@@ -224,6 +224,21 @@ th[mat-header-cell] {
     }
   }
 
+  // The sort header lays its label out with flexbox, so the column's
+  // text-align alone doesn't move it.
+  &.align-center .header-content .column-name,
+  &.align-end .header-content .column-name {
+    padding-right: 16px;
+  }
+
+  &.align-center ::ng-deep .mat-sort-header-container {
+    justify-content: center;
+  }
+
+  &.align-end ::ng-deep .mat-sort-header-container {
+    justify-content: flex-end;
+  }
+
   // Top alignment only matters when filter inputs make some cells taller than
   // others. Without any filters, centre the label in the header row instead of
   // pinning it to the top edge.

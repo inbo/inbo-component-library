@@ -30,6 +30,18 @@ export * from './lib/components/dialogs/simple-message-dialog/inbo-simple-messag
 export * from './lib/components/dialogs/simple-message-dialog/simple-message-dialog-data.model';
 // Vlaanderen Logo
 export * from './lib/components/vlaanderen-logo/vlaanderen-logo.component';
+// Status
+export * from './lib/components/status/inbo-status.model';
+// Message
+export * from './lib/components/message/inbo-message.component';
+// Tag
+export * from './lib/components/tag/inbo-tag.component';
+// Notification
+export * from './lib/components/notification/inbo-notification.component';
+// Breadcrumb
+export * from './lib/components/breadcrumb/inbo-breadcrumb.component';
+// Page
+export * from './lib/components/page/inbo-page.component';
 
 /* == DIRECTIVES == */
 export * from './lib/directives/auto-focus/inbo-autofocus.directive';
@@ -48,6 +60,9 @@ export * from './lib/services/api/api-page.model';
 export * from './lib/services/api/request-state.enum';
 export * from './lib/services/util/belgian-lambert-projection.service';
 export * from './lib/services/util/coordinates.service';
+// Feedback
+export * from './lib/services/notification/inbo-notification.service';
+export * from './lib/services/dialog/inbo-dialog.service';
 
 /* == UTILITIES ==*/
 export * from './lib/utils/custom.error-state-matcher';

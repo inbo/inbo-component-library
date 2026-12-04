@@ -115,6 +115,18 @@ Run the library's unit tests:
 npm test
 ```
 
+## Storybook
+
+Run it locally with `npm run storybook` (http://localhost:6006).
+
+The `Storybook` workflow publishes it to GitHub Pages on every push to `main`.
+It's meant for INBO developers: the pages carry `noindex, nofollow`, so
+search engines leave them out, but anyone with the link can open them. Don't
+put anything in a story that isn't already public in this repository.
+
+Pages must be set to deploy from GitHub Actions once: **Settings → Pages →
+Source: GitHub Actions**.
+
 ## Typography and fonts
 
 The fonts and type scale follow the
@@ -126,7 +138,13 @@ lag behind the code.
   `styles/inbo-theme/partials/_flanders-fonts.scss`.
 - Type scale: `styles/inbo-theme/partials/_typography.scss`. The Material
   config covers h1–h3, body, caption and button; `flanders-typography-overrides()`
-  covers h4–h6, mobile sizes and the dialog title.
+  covers h4–h6, mobile sizes and the dialog, card and toolbar titles. Button
+  labels are 400 on purpose, not the design system's 500.
+- Buttons: `styles/inbo-theme/partials/_buttons.scss` sets the design system
+  shape with INBO colours.
+- Status colours for messages, tags and notifications:
+  `styles/inbo-theme/partials/_status.scss`. Info and error come from the INBO
+  palette, success and warning from the design system.
 - Usage docs for consumers: `projects/ng-inbo/README.md` and the
   **Fundamentals/Typography** story. Update both when values change.
 

@@ -1,0 +1,24 @@
+<nav class="inbo-breadcrumb" [attr.aria-label]="ariaLabel()">
+  <ol class="inbo-breadcrumb__list">
+    @for (item of items(); track $index; let last = $last) {
+      <li class="inbo-breadcrumb__item">
+        @if (last || !item.url) {
+          <span
+            class="inbo-breadcrumb__current"
+            [attr.aria-current]="last ? 'page' : null"
+            >{{ item.name }}</span
+          >
+        } @else {
+          <a class="inbo-breadcrumb__link" [routerLink]="item.url">{{
+            item.name
+          }}</a>
+        }
+        @if (!last) {
+          <mat-icon class="inbo-breadcrumb__separator" aria-hidden="true"
+            >chevron_right</mat-icon
+          >
+        }
+      </li>
+    }
+  </ol>
+</nav>

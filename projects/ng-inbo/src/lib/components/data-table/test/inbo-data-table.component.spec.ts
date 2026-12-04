@@ -205,6 +205,26 @@ describe('InboDataTableComponent column options', () => {
     expect(sortHeader.disabled).toBeTrue();
   });
 
+  it('aligns the header like the column cells', () => {
+    setColumns({
+      id: { name: 'ID', style: { textAlign: 'center' } },
+      name: { name: 'Name', style: { textAlign: 'right' } },
+    });
+
+    const headers = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>(
+        'th.data-table-header-cell'
+      )
+    );
+    expect(headers[0].classList).toContain('align-center');
+    expect(headers[1].classList).toContain('align-end');
+    expect(
+      getComputedStyle(
+        headers[0].querySelector('.mat-sort-header-container') as Element
+      ).justifyContent
+    ).toBe('center');
+  });
+
   it('renders sticky classes only for stickyEnd columns', async () => {
     setColumns({
       name: { name: 'Name' },

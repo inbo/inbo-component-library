@@ -1,5 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink, provideRouter } from '@angular/router';
+import {
+  RouterLink,
+  provideRouter,
+  withDisabledInitialNavigation,
+} from '@angular/router';
 import {
   applicationConfig,
   type Meta,
@@ -136,7 +140,7 @@ const meta: Meta<CellSlotsDemo> = {
   tags: ['!autodocs'],
   decorators: [
     applicationConfig({
-      providers: [provideRouter([])],
+      providers: [provideRouter([], withDisabledInitialNavigation())],
     }),
   ],
   parameters: {

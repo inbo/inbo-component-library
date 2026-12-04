@@ -234,6 +234,17 @@ export class ColorSpecimen {
         swatch('A700', '#ff8085', '#000000'),
       ],
     },
+    {
+      title: 'Status',
+      source:
+        '_status.scss — inbo-message, inbo-tag and notifications. Background with its text colour.',
+      swatches: [
+        swatch('info', '#f9fafb', '#373d3f', 'bg-light · text · pink icon'),
+        swatch('success', '#e6f5ed', '#004f24', 'design system green'),
+        swatch('warning', '#fffde6', '#595300', 'design system yellow'),
+        swatch('error', '#fce7e9', '#cf161f', 'warn 50 · warn 900'),
+      ],
+    },
   ];
 }
 

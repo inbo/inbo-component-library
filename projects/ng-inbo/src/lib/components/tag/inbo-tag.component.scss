@@ -1,0 +1,24 @@
+@use 'sass:map';
+@use 'status';
+
+:host {
+  align-items: center;
+  border: 1px solid;
+  box-sizing: border-box;
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  min-height: 28px;
+  padding: 3px 8px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+@each $status, $colors in status.$inbo-status-colors {
+  :host(.inbo-tag--#{$status}) {
+    background: map.get($colors, background);
+    border-color: map.get($colors, border);
+    color: map.get($colors, text);
+  }
+}

@@ -1,0 +1,19 @@
+.mat-mdc-snack-bar-container.inbo-notification-panel {
+  margin: 16px;
+
+  .mat-mdc-snackbar-surface {
+    background: none;
+    box-shadow: none;
+    max-width: min(480px, calc(100vw - 32px));
+    min-width: 0;
+    padding: 0;
+  }
+
+  .mdc-snackbar__label {
+    padding: 0;
+  }
+
+  .inbo-message {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+  }
+}

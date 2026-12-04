@@ -55,6 +55,13 @@
                 *matHeaderCellDef
                 [ngStyle]="displayedColumn.styles"
                 class="data-table-header-cell"
+                [class.align-center]="
+                  displayedColumn.styles.textAlign === 'center'
+                "
+                [class.align-end]="
+                  displayedColumn.styles.textAlign === 'right' ||
+                  displayedColumn.styles.textAlign === 'end'
+                "
                 [class.no-filters]="!hasAnyFilterableColumn()"
                 [class.compact-header]="
                   density() === 'compact' && !hasAnyFilterableColumn()
