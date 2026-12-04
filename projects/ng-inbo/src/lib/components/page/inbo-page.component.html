@@ -1,0 +1,17 @@
+<div class="inbo-page__breadcrumb">
+  <ng-content select="[inboPageBreadcrumb]" />
+</div>
+<header class="inbo-page__header">
+  <div class="inbo-page__titles">
+    <h1 class="inbo-page__title">{{ pageTitle() }}</h1>
+    @if (pageSubtitle()) {
+      <p class="inbo-page__subtitle">{{ pageSubtitle() }}</p>
+    }
+  </div>
+  <div class="inbo-page__actions">
+    <ng-content select="[inboPageActions]" />
+  </div>
+</header>
+<div class="inbo-page__content">
+  <ng-content />
+</div>

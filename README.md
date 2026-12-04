@@ -1,46 +1,36 @@
 # @inbo/ng-inbo
 
-The official Angular component library for INBO, providing a consistent design system and reusable components.
+The official Angular component library for INBO, providing a consistent design
+system and reusable components.
 
-## Requirements
+## Using the library
 
-- **Angular:** 20.x
-- **Node.js:** 22.x
-- **Angular CLI:** 20.x
-
-## Quick Start
-
-### Installation
+See the [package README](projects/ng-inbo/README.md) for installation, setup,
+typography and the upgrade notes. In short:
 
 ```bash
-ng add @inbo/ng-inbo
+ng add @inbo/ng-inbo --projectName <project-name>
 ```
 
-### Basic Usage
-
 ```typescript
-// Import the module or use the new standalone approach
 import { provideNgInboCore } from '@inbo/ng-inbo';
 
-// In your app.config.ts (Angular 20+)
 export const appConfig: ApplicationConfig = {
-  providers: [
-    provideNgInboCore(),
-    // ... other providers
-  ],
+  providers: [provideNgInboCore({ apiUrl: environment.apiUrl })],
 };
 ```
 
-### Styling
-
-Add the INBO theme to your `styles.scss`:
-
 ```scss
-@import '@inbo/ng-inbo/styles/inbo-theme';
+@use '@inbo/ng-inbo/styles/inbo-theme/inbo-theme';
+```
+
+```html
+<body class="mat-typography"></body>
 ```
 
 ## Documentation
 
+- [Package README](projects/ng-inbo/README.md)
 - [Installing and releasing](docs/installing-and-releasing.md)
 - [Development](docs/development.md)
 
@@ -48,5 +38,9 @@ Add the INBO theme to your `styles.scss`:
 
 | ng-inbo | Angular | Node.js |
 | ------- | ------- | ------- |
+| 6.x     | 22.x    | 22.x    |
+| 5.x     | 22.x    | 22.x    |
+| 4.x     | 21.x    | 22.x    |
+| 3.x     | 20.x    | 22.x    |
 | 2.x     | 20.x    | 22.x    |
 | 1.x     | 17.x    | 18+     |

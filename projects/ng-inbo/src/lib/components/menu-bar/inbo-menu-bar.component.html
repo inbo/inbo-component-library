@@ -1,52 +1,193 @@
-<mat-toolbar class="header" color="primary">
-  <div class="header-content">
-    <div class="navigation">
-      @for (menuItem of menuItems; track menuItem) {
-        @if (menuItem.externalLink) {
-          <a mat-button [href]="menuItem.url" target="_blank">
-            <span>{{ menuItem.name }}</span>
-            <mat-icon class="button-icon">open_in_new</mat-icon>
+<mat-toolbar class="inbo-menu-bar" color="primary">
+  <div class="inbo-menu-bar__content">
+    <nav class="inbo-menu-bar__nav" [attr.aria-label]="ariaLabel()">
+      @for (item of menuItems(); track item.name) {
+        @if (isGroup(item)) {
+          <button
+            mat-button
+            class="inbo-menu-bar__link"
+            [class.inbo-menu-bar__link--active]="isActive(item)"
+            [matMenuTriggerFor]="submenu">
+            {{ item.name }}
+            <mat-icon iconPositionEnd>expand_more</mat-icon>
+          </button>
+          <mat-menu #submenu="matMenu">
+            @for (link of item.submenuItems; track link.name) {
+              <ng-container
+                *ngTemplateOutlet="menuLink; context: { $implicit: link }" />
+            }
+          </mat-menu>
+        } @else if (item.externalLink) {
+          <a
+            mat-button
+            class="inbo-menu-bar__link"
+            [href]="href(item)"
+            target="_blank"
+            rel="noopener">
+            {{ item.name }}
+            <mat-icon iconPositionEnd>open_in_new</mat-icon>
           </a>
         } @else {
-          @if (!menuItem.submenuItems) {
-            <button mat-button [routerLink]="menuItem.url">
-              {{ menuItem.name }}
-            </button>
-          } @else {
-            <button mat-button [matMenuTriggerFor]="$any(submenu)">
-              {{ menuItem.name }}
-            </button>
-            <mat-menu #submenu="matMenu">
-              @for (submenuItem of menuItem.submenuItems; track submenuItem) {
-                <button mat-menu-item [routerLink]="submenuItem.url">
-                  <span>{{ submenuItem.name }}</span>
-                </button>
-              }
-            </mat-menu>
-          }
+          <a
+            mat-button
+            class="inbo-menu-bar__link"
+            [class.inbo-menu-bar__link--active]="isActive(item)"
+            [attr.aria-current]="isActive(item) ? 'page' : null"
+            [routerLink]="item.url">
+            {{ item.name }}
+          </a>
         }
       }
-    </div>
+    </nav>
 
-    @if (loggedInUserName) {
-      <button mat-button [matMenuTriggerFor]="userMenu">
-        <mat-icon>person</mat-icon>
-        {{ loggedInUserName | ucwords }}
-      </button>
-    } @else {
+    <div class="inbo-menu-bar__end">
+      <ng-content select="[inboMenuBarActions]" />
+
+      <div class="inbo-menu-bar__user">
+        @if (loggedInUserName()) {
+          <button mat-button [matMenuTriggerFor]="userMenu">
+            <mat-icon>person</mat-icon>
+            {{ loggedInUserName() | ucwords }}
+          </button>
+        } @else {
+          <button
+            mat-flat-button
+            class="inbo-menu-bar__login"
+            (click)="loginButtonClick.emit()">
+            Aanmelden
+          </button>
+        }
+      </div>
+
       <button
-        mat-flat-button
-        class="login-button"
-        (click)="loginButtonClick.emit()">
-        Aanmelden
+        mat-icon-button
+        class="inbo-menu-bar__toggle"
+        [attr.aria-expanded]="mobileMenuOpen()"
+        [attr.aria-controls]="panelId"
+        [attr.aria-label]="mobileMenuOpen() ? 'Menu sluiten' : 'Menu openen'"
+        (click)="toggleMobileMenu()">
+        <mat-icon>{{ mobileMenuOpen() ? 'close' : 'menu' }}</mat-icon>
       </button>
-    }
-
-    <mat-menu #userMenu="matMenu">
-      <button mat-menu-item (click)="logoutButtonClick.emit()">
-        <mat-icon>exit_to_app</mat-icon>
-        Afmelden
-      </button>
-    </mat-menu>
+    </div>
   </div>
 </mat-toolbar>
+
+<mat-menu #userMenu="matMenu">
+  @for (link of userMenuItems(); track link.name) {
+    <ng-container *ngTemplateOutlet="menuLink; context: { $implicit: link }" />
+  }
+  <button mat-menu-item (click)="logoutButtonClick.emit()">
+    <mat-icon>exit_to_app</mat-icon>
+    Afmelden
+  </button>
+</mat-menu>
+
+<ng-template #menuLink let-link>
+  @if (link.externalLink) {
+    <a mat-menu-item [href]="href(link)" target="_blank" rel="noopener">
+      {{ link.name }}
+      <mat-icon class="inbo-menu-bar__external-icon">open_in_new</mat-icon>
+    </a>
+  } @else {
+    <a
+      mat-menu-item
+      [class.inbo-menu-bar__menu-item--active]="isActive(link)"
+      [attr.aria-current]="isActive(link) ? 'page' : null"
+      [routerLink]="link.url">
+      {{ link.name }}
+    </a>
+  }
+</ng-template>
+
+@if (mobileMenuOpen()) {
+  <nav
+    class="inbo-menu-bar__panel mat-elevation-z4"
+    [id]="panelId"
+    [attr.aria-label]="ariaLabel()">
+    <ul class="inbo-menu-bar__panel-list">
+      @for (item of menuItems(); track item.name) {
+        @if (isGroup(item)) {
+          <li>
+            <span class="inbo-menu-bar__panel-group">{{ item.name }}</span>
+            <ul class="inbo-menu-bar__panel-list">
+              @for (link of item.submenuItems; track link.name) {
+                <li>
+                  <ng-container
+                    *ngTemplateOutlet="
+                      panelLink;
+                      context: { $implicit: link, nested: true }
+                    " />
+                </li>
+              }
+            </ul>
+          </li>
+        } @else {
+          <li>
+            <ng-container
+              *ngTemplateOutlet="panelLink; context: { $implicit: item }" />
+          </li>
+        }
+      }
+    </ul>
+
+    <div class="inbo-menu-bar__panel-user">
+      @if (loggedInUserName()) {
+        <span class="inbo-menu-bar__panel-group">
+          <mat-icon>person</mat-icon>
+          {{ loggedInUserName() | ucwords }}
+        </span>
+        <ul class="inbo-menu-bar__panel-list">
+          @for (link of userMenuItems(); track link.name) {
+            <li>
+              <ng-container
+                *ngTemplateOutlet="
+                  panelLink;
+                  context: { $implicit: link, nested: true }
+                " />
+            </li>
+          }
+          <li>
+            <button
+              type="button"
+              class="inbo-menu-bar__panel-link inbo-menu-bar__panel-link--nested"
+              (click)="closeMobileMenu(); logoutButtonClick.emit()">
+              Afmelden
+            </button>
+          </li>
+        </ul>
+      } @else {
+        <button
+          mat-flat-button
+          class="inbo-menu-bar__login"
+          (click)="loginButtonClick.emit()">
+          Aanmelden
+        </button>
+      }
+    </div>
+  </nav>
+}
+
+<ng-template #panelLink let-link let-nested="nested">
+  @if (link.externalLink) {
+    <a
+      class="inbo-menu-bar__panel-link"
+      [class.inbo-menu-bar__panel-link--nested]="nested"
+      [href]="href(link)"
+      target="_blank"
+      rel="noopener"
+      (click)="closeMobileMenu()">
+      {{ link.name }}
+      <mat-icon class="inbo-menu-bar__external-icon">open_in_new</mat-icon>
+    </a>
+  } @else {
+    <a
+      class="inbo-menu-bar__panel-link"
+      [class.inbo-menu-bar__panel-link--nested]="nested"
+      [class.inbo-menu-bar__panel-link--active]="isActive(link)"
+      [attr.aria-current]="isActive(link) ? 'page' : null"
+      [routerLink]="link.url"
+      (click)="closeMobileMenu()">
+      {{ link.name }}
+    </a>
+  }
+</ng-template>

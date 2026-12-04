@@ -39,7 +39,10 @@
           "options": {
             "polyfills": ["zone.js", "zone.js/testing"],
             "tsConfig": "projects/ng-inbo/tsconfig.spec.json",
-            "karmaConfig": "projects/ng-inbo/karma.conf.js"
+            "karmaConfig": "projects/ng-inbo/karma.conf.js",
+            "stylePreprocessorOptions": {
+              "includePaths": ["projects/ng-inbo/styles/inbo-theme/partials"]
+            }
           }
         }
       }

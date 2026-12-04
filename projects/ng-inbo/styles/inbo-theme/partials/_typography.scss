@@ -1,23 +1,134 @@
+@use 'sass:list';
+@use 'sass:map';
 @use '@angular/material' as mat;
 @import 'flanders-fonts';
 
-// Based on https://overheid.vlaanderen.be/webuniversum/v3/documentation/atoms/vl-ui-typography
+// Values from the Vlaanderen Design System web components (Typography story):
+// https://docs.digitaal.vlaanderen.be/vlaanderen-design-system/web-components/latest/
 
+$flanders-sans: 'Flanders, sans-serif';
+$flanders-serif: "'Flanders Serif', serif";
+
+// Body levels stay at 16px: Material also uses them for form fields, menus,
+// options and table cells, which are 16px in the design system.
 $flanders-typography: mat.m2-define-typography-config(
-  $font-family: 'Flanders, sans-serif',
-  $headline-5: mat.m2-define-typography-level(42px, 1.18, 500),
+  $font-family: $flanders-sans,
+  $headline-5: mat.m2-define-typography-level(40px, 1.2, 500, $flanders-serif),
   // `<h1>`
-  $headline-6: mat.m2-define-typography-level(30px, 1.24, 500),
-  // `<h2>`
-  $subtitle-1: mat.m2-define-typography-level(24px, 1.3, 500),
+  $headline-6: mat.m2-define-typography-level(32px, 1.2, 500, $flanders-serif),
+  // `<h2>`, dialog titles are overridden in `flanders-typography-overrides`.
+  $subtitle-1: mat.m2-define-typography-level(26px, 1.2, 500, $flanders-serif),
   // `<h3>`
-  $subtitle-2: mat.m2-define-typography-level(20px, 1.36, 500),
-  // `<h4>`
-  $body-1: mat.m2-define-typography-level(16px, 1.2, 400),
-  // Base body text.
-  $body-2: mat.m2-define-typography-level(16px, 1.2, 300),
-  // Secondary body text.
-  $caption: mat.m2-define-typography-level(15px, 1.1, 300),
-  // Smaller body and hint text.
-  $button: mat.m2-define-typography-level(16px, 1.2, 400), // Buttons and anchors.
+  $subtitle-2: mat.m2-define-typography-level(16px, 1.5, 500),
+  // Table headers, `.mat-body-strong`.
+  $body-1: mat.m2-define-typography-level(16px, 1.5, 400),
+  // Form fields, select, options, menus, dialog text.
+  $body-2: mat.m2-define-typography-level(16px, 1.5, 400),
+  // Base text in `.mat-typography` and `.mat-body`, table cells.
+  $caption: mat.m2-define-typography-level(14px, 1.5, 400),
+  // Hints, errors, tooltips, paginator.
+  $button: mat.m2-define-typography-level(16px, 1.25, 400),
 );
+
+$flanders-heading-sizes: (
+  h1: (
+    desktop: 40px,
+    mobile: 32px,
+    classes: (
+      '.mat-h1',
+      '.mat-headline-5',
+    ),
+  ),
+  h2: (
+    desktop: 32px,
+    mobile: 26px,
+    classes: (
+      '.mat-h2',
+      '.mat-headline-6',
+    ),
+  ),
+  h3: (
+    desktop: 26px,
+    mobile: 22px,
+    classes: (
+      '.mat-h3',
+      '.mat-subtitle-1',
+    ),
+  ),
+  h4: (
+    desktop: 22px,
+    mobile: 20px,
+    classes: (
+      '.mat-h4',
+    ),
+  ),
+  h5: (
+    desktop: 20px,
+    mobile: 18px,
+    classes: (
+      '.mat-h5',
+    ),
+  ),
+  h6: (
+    desktop: 18px,
+    mobile: 16px,
+    classes: (
+      '.mat-h6',
+    ),
+  ),
+);
+
+@function flanders-heading-selector($tag, $classes, $selector) {
+  $selectors: ();
+  @each $class in $classes {
+    $selectors: list.append($selectors, $class, comma);
+    $selectors: list.append($selectors, '#{$selector} #{$class}', comma);
+  }
+  @return list.append($selectors, '#{$selector} #{$tag}', comma);
+}
+
+// Material's hierarchy maps h4 to body-1 and derives h5/h6 from body-2, and it
+// has no mobile sizes. Include after `mat.typography-hierarchy` so these win.
+@mixin flanders-typography-overrides($selector: '.mat-typography') {
+  @each $tag in (h4, h5, h6) {
+    $level: map.get($flanders-heading-sizes, $tag);
+    #{flanders-heading-selector($tag, map.get($level, classes), $selector)} {
+      font: 500 #{map.get($level, desktop)} / 1.2 #{$flanders-sans};
+      letter-spacing: normal;
+    }
+  }
+
+  @media (max-width: 767px) {
+    @each $tag, $level in $flanders-heading-sizes {
+      #{flanders-heading-selector($tag, map.get($level, classes), $selector)} {
+        font-size: map.get($level, mobile);
+      }
+    }
+  }
+
+  // Dialog, card and toolbar titles use headline-6, which is the 32px serif h2.
+  @include mat.dialog-overrides(
+    (
+      subhead-font: #{$flanders-sans},
+      subhead-size: 22px,
+      subhead-line-height: 1.2,
+      subhead-weight: 500,
+    )
+  );
+  @include mat.card-overrides(
+    (
+      title-text-font: #{$flanders-sans},
+      title-text-size: 22px,
+      title-text-line-height: 1.2,
+      title-text-weight: 500,
+    )
+  );
+  @include mat.toolbar-overrides(
+    (
+      title-text-font: #{$flanders-sans},
+      title-text-size: 22px,
+      title-text-line-height: 1.2,
+      title-text-weight: 500,
+    )
+  );
+}

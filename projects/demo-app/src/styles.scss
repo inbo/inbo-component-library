@@ -1,38 +1,5 @@
 /* You can add global styles to this file, and also import other style files */
 
-/* Import the custom font files from ng-inbo assets */
-@font-face {
-  font-family: 'Flanders';
-  src: url('/assets/fonts/FlandersArtSans-Light.ttf') format('truetype');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Flanders';
-  src: url('/assets/fonts/FlandersArtSans-Regular.ttf') format('truetype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Flanders';
-  src: url('/assets/fonts/FlandersArtSans-Medium.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Flanders';
-  src: url('/assets/fonts/FlandersArtSans-Bold.ttf') format('truetype');
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* The theme is now imported in angular.json */
 /* @import "../../ng-inbo/styles/inbo-theme/inbo-theme.scss"; */
 

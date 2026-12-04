@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 
 interface TypeLevel {
@@ -14,6 +15,7 @@ interface TypeLevel {
 
 @Component({
   selector: 'inbo-typography-specimen',
+  imports: [MatButtonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'typography-specimen' },
   styles: `
@@ -41,14 +43,6 @@ interface TypeLevel {
 
     .sample {
       margin: 0 0 12px;
-    }
-
-    .sample button {
-      margin: 0;
-      padding: 0;
-      border: 0;
-      background: none;
-      color: inherit;
     }
 
     .lede code,
@@ -86,22 +80,24 @@ interface TypeLevel {
   `,
   template: `
     <p class="mat-body-1 lede">
-      Flanders Art Sans, as declared in
-      <code>_typography.scss</code>. These are the live Material classes the
-      theme emits — not a mock.
+      Flanders Art Serif for h1–h3, Flanders Art Sans for everything else, as
+      declared in <code>_typography.scss</code>. These are the live Material
+      classes the theme emits — not a mock.
     </p>
     <p class="mat-caption note">
-      Source: Webuniversum v3. Table headers map to
-      <code>subtitle-2</code> (20px); cells map to <code>body-2</code> (16px /
-      weight 300). Body-1 is weight 400, but the font files register Regular at
-      500, so 400 falls back to Regular.
+      Source: Vlaanderen Design System web components. Headings shrink below
+      768px wide. Body levels stay at 16px because Material also uses them for
+      form fields, menus and table cells; table headers use
+      <code>subtitle-2</code>.
     </p>
 
     @for (level of levels; track level.token) {
       <article class="level">
         @if (level.token === 'button') {
           <p class="sample">
-            <button type="button">{{ level.sample }}</button>
+            <button mat-flat-button color="primary" type="button">
+              {{ level.sample }}
+            </button>
           </p>
         } @else {
           <p [class]="'sample ' + level.cssClass">{{ level.sample }}</p>
@@ -142,9 +138,9 @@ export class TypographySpecimen {
       token: 'headline-5',
       html: 'h1',
       cssClass: 'mat-headline-5',
-      size: '42px',
-      lineHeight: '1.18',
-      weight: '500',
+      size: '40px (32px mobile)',
+      lineHeight: '1.2',
+      weight: '500 serif',
       usedFor: 'Page title',
       sample: 'Instituut voor Natuur- en Bosonderzoek',
     },
@@ -152,9 +148,9 @@ export class TypographySpecimen {
       token: 'headline-6',
       html: 'h2',
       cssClass: 'mat-headline-6',
-      size: '30px',
-      lineHeight: '1.24',
-      weight: '500',
+      size: '32px (26px mobile)',
+      lineHeight: '1.2',
+      weight: '500 serif',
       usedFor: 'Section title',
       sample: 'Instituut voor Natuur- en Bosonderzoek',
     },
@@ -162,30 +158,60 @@ export class TypographySpecimen {
       token: 'subtitle-1',
       html: 'h3',
       cssClass: 'mat-subtitle-1',
-      size: '24px',
-      lineHeight: '1.3',
-      weight: '500',
+      size: '26px (22px mobile)',
+      lineHeight: '1.2',
+      weight: '500 serif',
       usedFor: 'Subsection',
       sample: 'Instituut voor Natuur- en Bosonderzoek',
     },
     {
-      token: 'subtitle-2',
+      token: 'h4',
       html: 'h4',
-      cssClass: 'mat-subtitle-2',
-      size: '20px',
-      lineHeight: '1.36',
+      cssClass: 'mat-h4',
+      size: '22px (20px mobile)',
+      lineHeight: '1.2',
       weight: '500',
-      usedFor: 'Table header',
+      usedFor: 'Minor heading, dialog title',
+      sample: 'Instituut voor Natuur- en Bosonderzoek',
+    },
+    {
+      token: 'h5',
+      html: 'h5',
+      cssClass: 'mat-h5',
+      size: '20px (18px mobile)',
+      lineHeight: '1.2',
+      weight: '500',
+      usedFor: 'Minor heading',
+      sample: 'Instituut voor Natuur- en Bosonderzoek',
+    },
+    {
+      token: 'h6',
+      html: 'h6',
+      cssClass: 'mat-h6',
+      size: '18px (16px mobile)',
+      lineHeight: '1.2',
+      weight: '500',
+      usedFor: 'Minor heading',
+      sample: 'Instituut voor Natuur- en Bosonderzoek',
+    },
+    {
+      token: 'subtitle-2',
+      html: 'th',
+      cssClass: 'mat-subtitle-2',
+      size: '16px',
+      lineHeight: '1.5',
+      weight: '500',
+      usedFor: 'Table header, strong body',
       sample: 'Instituut voor Natuur- en Bosonderzoek',
     },
     {
       token: 'body-1',
-      html: 'p',
+      html: 'input',
       cssClass: 'mat-body-1',
       size: '16px',
-      lineHeight: '1.2',
+      lineHeight: '1.5',
       weight: '400',
-      usedFor: 'Default body',
+      usedFor: 'Form fields, menus, options',
       sample:
         'De visstand in Vlaamse waterlopen wordt opgevolgd via gestandaardiseerde afvissingen.',
     },
@@ -194,9 +220,9 @@ export class TypographySpecimen {
       html: 'p',
       cssClass: 'mat-body-2',
       size: '16px',
-      lineHeight: '1.2',
-      weight: '300',
-      usedFor: 'Secondary body, table cell',
+      lineHeight: '1.5',
+      weight: '400',
+      usedFor: 'Default body, table cell',
       sample:
         'De visstand in Vlaamse waterlopen wordt opgevolgd via gestandaardiseerde afvissingen.',
     },
@@ -204,19 +230,19 @@ export class TypographySpecimen {
       token: 'caption',
       html: 'small',
       cssClass: 'mat-caption',
-      size: '15px',
-      lineHeight: '1.1',
-      weight: '300',
-      usedFor: 'Hints and helper text',
+      size: '14px',
+      lineHeight: '1.5',
+      weight: '400',
+      usedFor: 'Hints, errors, tooltips',
       sample:
         'De visstand in Vlaamse waterlopen wordt opgevolgd via gestandaardiseerde afvissingen.',
     },
     {
       token: 'button',
       html: 'button, a',
-      cssClass: 'mat-typography button',
+      cssClass: 'mat-flat-button',
       size: '16px',
-      lineHeight: '1.2',
+      lineHeight: '1.25',
       weight: '400',
       usedFor: 'Buttons and anchors',
       sample: 'Nieuwe waarneming',

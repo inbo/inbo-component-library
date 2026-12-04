@@ -1,0 +1,44 @@
+@use '@angular/material' as mat;
+@use 'variables' as vars;
+
+// Vlaanderen Design System buttons: 40px high, 8px corners, no shadows.
+@mixin inbo-button-overrides() {
+  @include mat.button-overrides(
+    (
+      filled-container-height: 40px,
+      filled-container-shape: 8px,
+      filled-horizontal-padding: 16px,
+      outlined-container-height: 40px,
+      outlined-container-shape: 8px,
+      outlined-horizontal-padding: 15px,
+      protected-container-height: 40px,
+      protected-container-shape: 8px,
+      protected-horizontal-padding: 16px,
+      protected-container-elevation-shadow: none,
+      protected-hover-container-elevation-shadow: none,
+      protected-focus-container-elevation-shadow: none,
+      protected-pressed-container-elevation-shadow: none,
+      protected-disabled-container-elevation-shadow: none,
+      text-container-height: 40px,
+      text-container-shape: 8px,
+    )
+  );
+
+  // Secondary buttons are primary-coloured outlines, also without `color`.
+  .mat-mdc-outlined-button.mat-unthemed {
+    --mat-button-outlined-label-text-color: #{vars.$inbo-primary};
+  }
+
+  // Material's own border rule loads after the theme, hence the extra class.
+  .mat-mdc-outlined-button.mat-mdc-button-base:not(:disabled) {
+    border-color: currentColor;
+  }
+
+  // Without a shadow, flat and raised buttons without a colour are white on white.
+  :is(.mat-mdc-raised-button, .mat-mdc-unelevated-button).mat-unthemed:not(
+      :disabled
+    ) {
+    outline: 1px solid vars.$inbo-gray;
+    outline-offset: -1px;
+  }
+}

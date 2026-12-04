@@ -4,22 +4,27 @@
       <inbo-vlaanderen-logo height="31px"></inbo-vlaanderen-logo>
     </div>
 
-    @for (title of titles(); track title) {
-      <div class="header-divider"></div>
+    @for (title of titles(); track title; let last = $last) {
+      <div
+        class="header-divider"
+        [class.header-divider--secondary]="!last"></div>
 
-      <span class="header-title">{{ title }}</span>
+      <span class="header-title" [class.header-title--secondary]="!last">
+        {{ title }}
+      </span>
     }
   </div>
 
-  <div
+  <button
+    type="button"
     class="contact"
-    (click)="toggleContactMenu()"
-    (keydown.enter)="toggleContactMenu()"
-    tabindex="0">
-    <div class="contact-border"></div>
-    <span>Contacteer ons</span>
+    aria-label="Contacteer ons"
+    [attr.aria-expanded]="contactMenuOpen()"
+    (click)="toggleContactMenu()">
+    <span class="contact-border"></span>
+    <span class="contact__label">Contacteer ons</span>
     <mat-icon class="contact__icon">help_outline</mat-icon>
-  </div>
+  </button>
 </div>
 
 @if (contactMenuOpen()) {

@@ -1,39 +1,183 @@
 @import 'variables';
 
-.header {
+:host {
+  display: block;
   position: relative;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
+  z-index: 20;
+}
+
+// White text on the pink bar looks heavier than the same weight on white, so
+// links are Regular and only the current page is Medium.
+.inbo-menu-bar,
+.inbo-menu-bar__panel {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.inbo-menu-bar {
+  font: inherit;
+  height: 64px;
+  letter-spacing: normal;
   justify-content: center;
+  padding: 0 16px;
+  --mat-button-text-label-text-weight: 400;
+}
 
-  .header-link {
-    margin-left: 16px;
+.inbo-menu-bar__content {
+  align-items: stretch;
+  display: flex;
+  height: 100%;
+  justify-content: space-between;
+  max-width: var(--inbo-menu-bar-max-width, 1000px);
+  width: 100%;
+}
 
-    &:first-child {
-      margin-left: 0;
-    }
+.inbo-menu-bar__nav,
+.inbo-menu-bar__end,
+.inbo-menu-bar__user {
+  align-items: center;
+  display: flex;
+}
+
+.inbo-menu-bar__end {
+  gap: 8px;
+}
+
+.inbo-menu-bar__nav {
+  align-items: stretch;
+  margin-left: -16px;
+}
+
+.inbo-menu-bar__link {
+  border-radius: 0;
+  height: 100%;
+  position: relative;
+
+  &--active {
+    --mat-button-text-label-text-weight: 500;
   }
 
-  .login-button {
-    color: $inbo-primary-darker;
+  &--active::after {
+    background: currentColor;
+    border-radius: 2px 2px 0 0;
+    bottom: 0;
+    content: '';
+    height: 4px;
+    left: 12px;
+    position: absolute;
+    right: 12px;
   }
 }
 
-.nav-link--active {
+.inbo-menu-bar .inbo-menu-bar__login,
+.inbo-menu-bar__panel .inbo-menu-bar__login {
   color: $inbo-primary-darker;
+  outline: none;
+  --mat-button-filled-container-color: white;
+  --mat-button-filled-label-text-color: #{$inbo-primary-darker};
 }
 
-.button-icon {
+.inbo-menu-bar__menu-item--active {
+  background: $inbo-primary-super-light;
+  font-weight: 500;
+}
+
+.inbo-menu-bar__external-icon {
+  font-size: 16px;
   height: 16px;
-  margin-left: 4px;
   width: 16px;
 }
 
-.header-content {
+.inbo-menu-bar__toggle {
+  display: none;
+}
+
+@media (max-width: 1023.98px) {
+  .inbo-menu-bar__nav,
+  .inbo-menu-bar__user {
+    display: none;
+  }
+
+  .inbo-menu-bar__content {
+    justify-content: flex-end;
+  }
+
+  .inbo-menu-bar__toggle {
+    display: inline-flex;
+  }
+}
+
+.inbo-menu-bar__panel {
+  background: $inbo-primary;
+  color: white;
+  left: 0;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  padding: 8px 0 16px;
+  position: absolute;
+  right: 0;
+  top: 64px;
+
+  @media (min-width: 1024px) {
+    display: none;
+  }
+}
+
+.inbo-menu-bar__panel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.inbo-menu-bar__panel-group {
+  align-items: center;
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  max-width: 1000px;
-  width: 1000px;
+  font-size: 14px;
+  gap: 8px;
+  opacity: 0.8;
+  padding: 16px 16px 4px;
+}
+
+.inbo-menu-bar__panel-link {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-left: 4px solid transparent;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 16px 0 12px;
+  text-align: left;
+  text-decoration: none;
+  width: 100%;
+
+  &--nested {
+    padding-left: 28px;
+  }
+
+  &--active {
+    border-left-color: currentColor;
+    font-weight: 500;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+}
+
+.inbo-menu-bar__panel-user {
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  margin-top: 8px;
+
+  .inbo-menu-bar__login {
+    margin: 16px 16px 0;
+  }
 }

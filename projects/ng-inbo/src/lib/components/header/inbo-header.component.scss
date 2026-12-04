@@ -17,6 +17,7 @@
   align-items: center;
   display: flex;
   flex-direction: row;
+  min-width: 0;
 }
 
 .vlaanderen-logo-box {
@@ -29,6 +30,7 @@
 
 .header-divider {
   background: $inbo-light-gray;
+  flex-shrink: 0;
   height: 25px;
   width: 1px;
   transform: rotate(-20deg);
@@ -36,9 +38,12 @@
 
 .header-title {
   font-family: $flanders-font;
-  font-weight: bold;
+  font-weight: 500;
+  overflow: hidden;
   padding-left: 16px;
   padding-right: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .contact {
@@ -46,16 +51,45 @@
   align-items: center;
   align-self: flex-end;
   background: $inbo-light-gray;
+  border: 0;
+  color: inherit;
   cursor: pointer;
+  flex-shrink: 0;
   font-family: $flanders-font;
-  font-weight: 700;
+  font-size: inherit;
+  font-weight: 500;
   height: 100%;
   padding: 0 16px 0 36px;
   position: relative;
+  white-space: nowrap;
+
+  &:focus-visible {
+    outline: 2px solid $inbo-primary;
+    outline-offset: -2px;
+  }
 
   &__icon {
     margin-left: 10px;
     transform: scale(0.835);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .header-title--secondary,
+  .header-divider--secondary {
+    display: none;
+  }
+
+  .contact {
+    padding: 0 12px 0 28px;
+
+    &__label {
+      display: none;
+    }
+
+    &__icon {
+      margin-left: 0;
+    }
   }
 }
 
@@ -108,7 +142,7 @@
   justify-content: space-around;
 
   .title {
-    font-weight: bold;
+    font-weight: 500;
   }
 }
 

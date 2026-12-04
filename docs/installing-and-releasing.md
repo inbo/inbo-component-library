@@ -2,9 +2,9 @@
 
 ## Requirements
 
-- Angular 20.x
+- Angular 22.x
 - Node.js 22.x
-- Angular CLI 20.x
+- Angular CLI 22.x
 
 ## Installing the library
 
@@ -51,17 +51,16 @@ The schematic installs the package and adds the library assets to
 
 ## Using the INBO theme
 
-Import the theme once in the application's global `styles.scss`:
+Include the theme once in the application's global `styles.scss` and add
+`class="mat-typography"` to `<body>`:
 
 ```scss
-@import '@inbo/ng-inbo/styles/inbo-theme';
+@use '@inbo/ng-inbo/styles/inbo-theme/inbo-theme';
 ```
 
-Import the variables from any SCSS file that needs them:
-
-```scss
-@import '@inbo/ng-inbo/styles/inbo-theme/partials/variables';
-```
+See the [package README](../projects/ng-inbo/README.md#setup) for the full
+setup, the typography guide, apps with their own Material theme and upgrade
+notes.
 
 ## Installation troubleshooting
 

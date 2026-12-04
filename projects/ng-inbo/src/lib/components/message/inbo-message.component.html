@@ -1,0 +1,20 @@
+<mat-icon class="inbo-message__icon" aria-hidden="true">{{ icon() }}</mat-icon>
+<div class="inbo-message__body">
+  @if (heading()) {
+    <p class="inbo-message__heading">{{ heading() }}</p>
+  }
+  <div class="inbo-message__content"><ng-content /></div>
+  <div class="inbo-message__actions">
+    <ng-content select="[inboMessageActions]" />
+  </div>
+</div>
+@if (closable()) {
+  <button
+    mat-icon-button
+    type="button"
+    class="inbo-message__close"
+    aria-label="Sluiten"
+    (click)="close()">
+    <mat-icon>close</mat-icon>
+  </button>
+}
