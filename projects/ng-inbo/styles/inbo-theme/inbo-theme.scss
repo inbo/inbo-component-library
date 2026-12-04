@@ -5,4 +5,5 @@
 @include mat.app-background();
 @include mat.typography-hierarchy($flora-web-theme);
 @include mat.all-component-themes($flora-web-theme);
+@include flanders-typography-overrides();
 @include inbo-table.data-table-theme();

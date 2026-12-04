@@ -36,7 +36,7 @@
 
 .header-title {
   font-family: $flanders-font;
-  font-weight: bold;
+  font-weight: 500;
   padding-left: 16px;
   padding-right: 16px;
 }
@@ -48,7 +48,7 @@
   background: $inbo-light-gray;
   cursor: pointer;
   font-family: $flanders-font;
-  font-weight: 700;
+  font-weight: 500;
   height: 100%;
   padding: 0 16px 0 36px;
   position: relative;
@@ -108,7 +108,7 @@
   justify-content: space-around;
 
   .title {
-    font-weight: bold;
+    font-weight: 500;
   }
 }
 

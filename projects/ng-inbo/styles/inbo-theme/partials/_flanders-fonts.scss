@@ -1,27 +1,27 @@
-@font-face {
-  font-family: Flanders;
-  src: url('/assets/fonts/FlandersArtSans-Light.ttf') format('truetype');
-  font-weight: 300;
-  font-style: normal;
-}
+// Font files from the Vlaanderen Design System. Flanders Art may only be used
+// for projects of and for the Flemish government.
+@each $weight, $name in (300: Light, 400: Regular, 500: Medium, 700: Bold) {
+  @font-face {
+    font-family: Flanders;
+    src: url('/assets/fonts/FlandersArtSans-#{$name}.woff2') format('woff2');
+    font-weight: $weight;
+    font-style: normal;
+    font-display: swap;
+  }
 
-@font-face {
-  font-family: Flanders;
-  src: url('/assets/fonts/FlandersArtSans-Regular.ttf');
-  font-weight: 500;
-  font-style: normal;
-}
+  @font-face {
+    font-family: Flanders;
+    src: url('/assets/fonts/FlandersArtItalic-#{$name}.woff2') format('woff2');
+    font-weight: $weight;
+    font-style: italic;
+    font-display: swap;
+  }
 
-@font-face {
-  font-family: Flanders;
-  src: url('/assets/fonts/FlandersArtSans-Medium.ttf');
-  font-weight: 700;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: Flanders;
-  src: url('/assets/fonts/FlandersArtSans-Bold.ttf');
-  font-weight: 900;
-  font-style: normal;
+  @font-face {
+    font-family: 'Flanders Serif';
+    src: url('/assets/fonts/FlandersArtSerif-#{$name}.woff2') format('woff2');
+    font-weight: $weight;
+    font-style: normal;
+    font-display: swap;
+  }
 }

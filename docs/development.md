@@ -115,11 +115,37 @@ Run the library's unit tests:
 npm test
 ```
 
+## Typography and fonts
+
+The fonts and type scale follow the
+[Vlaanderen Design System web components](https://docs.digitaal.vlaanderen.be/vlaanderen-design-system/web-components/latest/).
+Use that Storybook as the reference, not the vlaanderen.be website, which can
+lag behind the code.
+
+- Fonts: `projects/ng-inbo/assets/fonts/`, registered in
+  `styles/inbo-theme/partials/_flanders-fonts.scss`.
+- Type scale: `styles/inbo-theme/partials/_typography.scss`. The Material
+  config covers h1–h3, body, caption and button; `flanders-typography-overrides()`
+  covers h4–h6, mobile sizes and the dialog title.
+- Usage docs for consumers: `projects/ng-inbo/README.md` and the
+  **Fundamentals/Typography** story. Update both when values change.
+
+To check for changes after a design system release:
+
+1. Open the **Components/Typography** story in their Storybook at 1280px and
+   639px wide, and compare the computed `font-size`, `line-height`,
+   `font-weight` and `font-family` of `h1`–`h6`, `p`, `th` and `td` with ours.
+2. Compare form fields and buttons the same way. Material uses one level for
+   body text and form fields, so keep body levels at the size their inputs use.
+3. To update the fonts, copy the `.woff2` files their Storybook loads (listed
+   in the `@font-face` rules of its `iframe-*.css`). Their file names contain a
+   build hash; rename them to the names in `_flanders-fonts.scss`.
+
 ## Common Issues
 
 ### Build Errors
 
-- **Angular version mismatch:** Ensure host app uses Angular 20.x
+- **Angular version mismatch:** Ensure host app uses Angular 22.x
 - **Peer dependencies:** Install missing peer dependencies in host app
 - **Build cache:** Clear `dist/` and `node_modules/.cache` if builds are stale
 
