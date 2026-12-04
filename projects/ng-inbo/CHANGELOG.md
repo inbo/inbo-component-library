@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) for
 commit guidelines.
 
+## [6.0.0](https://github.com/inbo/inbo-component-library/compare/v5.0.1...v6.0.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* buttons are 40px high with 8px corners and no shadow; outlined buttons are primary-coloured by default. InboMenuItem is a union of InboMenuLink and InboMenuGroup, and menu links are anchors. The simple message dialog respects hideCancelButtonText and uses a filled continue button. Apps with their own Material theme should include inbo-button-overrides() and the INBO warn palette. See "Upgrading from 5.x" in the README.
+* **theme:** the Flanders .ttf files are replaced by .woff2 files, and font weights are registered one step lighter than before (700 now renders Bold instead of Medium, 500 renders Medium instead of Regular). Apps with their own Material theme must include flanders-typography-overrides(). See "Upgrading to the Vlaanderen Design System typography" in the package README.
+
+### Features
+
+* **theme:** adopt Vlaanderen Design System typography and fonts ([33e1a4a](https://github.com/inbo/inbo-component-library/commit/33e1a4ae00c70ee9c503b4e1da16319b61e1f3a7))
+* VLDS buttons, menu bar and feedback components ([a974a33](https://github.com/inbo/inbo-component-library/commit/a974a33a58bc11d1d259c1f60bd604495cf7199d))
+
 ## [5.0.1](https://github.com/inbo/inbo-component-library/compare/v5.0.0...v5.0.1) (2026-11-18)
 
 
