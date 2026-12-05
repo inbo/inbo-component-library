@@ -37,7 +37,8 @@
     "release:promote": "node scripts/release-commands.mjs promote",
     "release:reject": "node scripts/release-commands.mjs reject",
     "release:rollback": "node scripts/release-commands.mjs rollback",
-    "prepare": "husky"
+    "prepare": "husky",
+    "postinstall": "patch-package --patch-dir scripts"
   },
   "dependencies": {
     "@angular/animations": "22.2.2",
@@ -86,6 +87,7 @@
     "karma-jasmine": "5.1.0",
     "karma-jasmine-html-reporter": "2.1.0",
     "ng-packagr": "22.2.4",
+    "patch-package": "8.0.1",
     "prettier": "3.5.3",
     "release-please": "17.11.1",
     "storybook": "10.5.10",
