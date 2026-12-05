@@ -1,18 +1,19 @@
-diff --git a/node_modules/release-please/build/src/bin/release-please.js b/node_modules/release-please/build/src/bin/release-please.js
-old mode 100755
-new mode 100644
 diff --git a/node_modules/release-please/build/src/manifest.js b/node_modules/release-please/build/src/manifest.js
-index f1e0a6d..bef2bcf 100644
+index f1e0a6d..045ae6f 100644
 --- a/node_modules/release-please/build/src/manifest.js
 +++ b/node_modules/release-please/build/src/manifest.js
-@@ -347,7 +347,10 @@ class Manifest {
+@@ -347,7 +347,14 @@ class Manifest {
              this.logger.info(`Building candidate release pull request for path: ${path}`);
              this.logger.debug(`type: ${config.releaseType}`);
              this.logger.debug(`targetBranch: ${this.targetBranch}`);
 -            let pathCommits = (0, commit_1.parseConventionalCommits)(commitsPerPath[path], this.logger);
 +            // Merge commits repeat the pull request title, which follows
 +            // Conventional Commits, so the merge would be listed a second time
-+            // next to the branch commit it brought in.
++            // next to the branch commit it brought in. Release Please has no
++            // option to skip them: googleapis/release-please#2476 was closed
++            // with the advice to squash, and no later release adds one. We
++            // keep merge commits so the branch commits and their
++            // breaking-change notes stay in the release notes.
 +            let pathCommits = (0, commit_1.parseConventionalCommits)(commitsPerPath[path].filter(commit => !commit.message.startsWith('Merge ')), this.logger);
              // The processCommits hook can be implemented by plugins to
              // post-process commits. This can be used to perform cleanup, e.g,, sentence
