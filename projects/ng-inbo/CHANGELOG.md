@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) for
 commit guidelines.
 
+## [6.0.1](https://github.com/inbo/inbo-component-library/compare/v6.0.0...v6.0.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **data-table:** give spare width to long columns ([c499e13](https://github.com/inbo/inbo-component-library/commit/c499e13ef3bd5fb9f871d511688e853b63a9ecf6))
+* **deps:** pin OpenLayers to 9.2.4 ([09c6be0](https://github.com/inbo/inbo-component-library/commit/09c6be0514ccca0d831132470e223c3b62273520))
+
 ## [6.0.0](https://github.com/inbo/inbo-component-library/compare/v5.0.1...v6.0.0) (2026-12-04)
 
 
