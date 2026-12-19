@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) for
 commit guidelines.
 
+## [6.0.2](https://github.com/inbo/inbo-component-library/compare/v6.0.1...v6.0.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** allow date-fns 3 and 4 ([ceb641c](https://github.com/inbo/inbo-component-library/commit/ceb641c73d10961bfca4698f42426cda85c13152))
+
 ## [6.0.1](https://github.com/inbo/inbo-component-library/compare/v6.0.0...v6.0.1) (2026-12-15)
 
 
